@@ -1,9 +1,9 @@
 annotations:
-  org.opencontainers.image.ref.name: refs/tags/1.28.1-asm-r6
-  org.opencontainers.image.revision: 197e161655b17f3c8c4f819766284b1560e59ce3
-  org.opencontainers.image.source: https://github.com/alauda-mesh/istio
+  org.opencontainers.image.ref.name: refs/tags/1.28.1-asm-rc.1
+  org.opencontainers.image.revision: e07efd61d1be3147ad8be53a449a2fa1a2152c44
+  org.opencontainers.image.source: service-mesh/istio
 apiVersion: v2
-appVersion: 1.28.1-asm-r6
+appVersion: 1.28.1-asm-rc.1
 description: Helm chart for istio control plane
 icon: https://istio.io/latest/favicons/android-192x192.png
 keywords:
@@ -13,4 +13,4 @@ keywords:
 name: istiod
 sources:
 - https://github.com/istio/istio
-version: 1.28.1-asm-r6
+version: 1.28.1-asm-rc.1

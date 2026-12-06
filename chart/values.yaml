@@ -2,22 +2,22 @@ name: sailoperator
 deployment:
   name: sail-operator
   annotations:
-    images.v1_30_4.ztunnel: build-harbor.alauda.cn/asm/ztunnel:1.30.4-asm-r0
-    images.v1_30_4.istiod: build-harbor.alauda.cn/asm/pilot:1.30.4-asm-r0
-    images.v1_30_4.proxy: build-harbor.alauda.cn/asm/proxyv2:1.30.4-asm-r0
-    images.v1_30_4.cni: build-harbor.alauda.cn/asm/install-cni:1.30.4-asm-r0
-    images.v1_28_6.ztunnel: build-harbor.alauda.cn/asm/ztunnel:1.28.6-asm-r6
-    images.v1_28_6.istiod: build-harbor.alauda.cn/asm/pilot:1.28.6-asm-r6
-    images.v1_28_6.proxy: build-harbor.alauda.cn/asm/proxyv2:1.28.6-asm-r6
-    images.v1_28_6.cni: build-harbor.alauda.cn/asm/install-cni:1.28.6-asm-r6
-    images.v1_28_3.ztunnel: build-harbor.alauda.cn/asm/ztunnel:1.28.3-asm-r5
-    images.v1_28_3.istiod: build-harbor.alauda.cn/asm/pilot:1.28.3-asm-r5
-    images.v1_28_3.proxy: build-harbor.alauda.cn/asm/proxyv2:1.28.3-asm-r5
-    images.v1_28_3.cni: build-harbor.alauda.cn/asm/install-cni:1.28.3-asm-r5
-    images.v1_28_1.ztunnel: build-harbor.alauda.cn/asm/ztunnel:1.28.1-asm-r6
-    images.v1_28_1.istiod: build-harbor.alauda.cn/asm/pilot:1.28.1-asm-r6
-    images.v1_28_1.proxy: build-harbor.alauda.cn/asm/proxyv2:1.28.1-asm-r6
-    images.v1_28_1.cni: build-harbor.alauda.cn/asm/install-cni:1.28.1-asm-r6
+    images.v1_30_4.ztunnel: registry-dev.alauda.io/service-mesh/ztunnel:1.30.4-asm-rc.4
+    images.v1_30_4.istiod: registry-dev.alauda.io/service-mesh/pilot:1.30.4-asm-rc.4
+    images.v1_30_4.proxy: registry-dev.alauda.io/service-mesh/proxyv2:1.30.4-asm-rc.4
+    images.v1_30_4.cni: registry-dev.alauda.io/service-mesh/install-cni:1.30.4-asm-rc.4
+    images.v1_28_6.ztunnel: registry-dev.alauda.io/service-mesh/ztunnel:1.28.6-asm-rc.1
+    images.v1_28_6.istiod: registry-dev.alauda.io/service-mesh/pilot:1.28.6-asm-rc.1
+    images.v1_28_6.proxy: registry-dev.alauda.io/service-mesh/proxyv2:1.28.6-asm-rc.1
+    images.v1_28_6.cni: registry-dev.alauda.io/service-mesh/install-cni:1.28.6-asm-rc.1
+    images.v1_28_3.ztunnel: registry-dev.alauda.io/service-mesh/ztunnel:1.28.3-asm-rc.1
+    images.v1_28_3.istiod: registry-dev.alauda.io/service-mesh/pilot:1.28.3-asm-rc.1
+    images.v1_28_3.proxy: registry-dev.alauda.io/service-mesh/proxyv2:1.28.3-asm-rc.1
+    images.v1_28_3.cni: registry-dev.alauda.io/service-mesh/install-cni:1.28.3-asm-rc.1
+    images.v1_28_1.ztunnel: registry-dev.alauda.io/service-mesh/ztunnel:1.28.1-asm-rc.1
+    images.v1_28_1.istiod: registry-dev.alauda.io/service-mesh/pilot:1.28.1-asm-rc.1
+    images.v1_28_1.proxy: registry-dev.alauda.io/service-mesh/proxyv2:1.28.1-asm-rc.1
+    images.v1_28_1.cni: registry-dev.alauda.io/service-mesh/install-cni:1.28.1-asm-rc.1
 revisionHistoryLimit: 10
 service:
   port: 8443
@@ -66,7 +66,7 @@ csv:
     features.operators.openshift.io/cnf: "false"
     features.operators.openshift.io/cni: "true"
     features.operators.openshift.io/csi: "false"
-image: build-harbor.alauda.cn/asm/servicemesh-operator2:2.2.0
+image: registry-dev.alauda.io/service-mesh/servicemesh-operator2:2.2.0
 # We're commenting out the imagePullPolicy to use k8s defaults
 # imagePullPolicy: Always
 operator:

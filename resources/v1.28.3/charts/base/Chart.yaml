@@ -1,9 +1,9 @@
 annotations:
-  org.opencontainers.image.ref.name: refs/tags/1.28.3-asm-r5
-  org.opencontainers.image.revision: 48433e8a9453ed5d3061a11641fde099dd546d4c
-  org.opencontainers.image.source: https://github.com/alauda-mesh/istio
+  org.opencontainers.image.ref.name: refs/tags/1.28.3-asm-rc.1
+  org.opencontainers.image.revision: bd439365e09ecb000feb429907ed3fb6fbcb7ff6
+  org.opencontainers.image.source: service-mesh/istio
 apiVersion: v2
-appVersion: 1.28.3-asm-r5
+appVersion: 1.28.3-asm-rc.1
 description: Helm chart for deploying Istio cluster resources and CRDs
 icon: https://istio.io/latest/favicons/android-192x192.png
 keywords:
@@ -11,4 +11,4 @@ keywords:
 name: base
 sources:
 - https://github.com/istio/istio
-version: 1.28.3-asm-r5
+version: 1.28.3-asm-rc.1

@@ -28,8 +28,8 @@ github.com/Masterminds/squirrel v1.5.4 h1:uUcX/aBc8O7Fg9kaISIUsHXdKuqehiXAMQTYX8
 github.com/Masterminds/squirrel v1.5.4/go.mod h1:NNaOrjSoIDfDA40n7sr2tPNZRfjzjA400rg+riTZj10=
 github.com/ProtonMail/go-crypto v1.3.0 h1:ILq8+Sf5If5DCpHQp4PbZdS1J7HDFRXz/+xKBiRGFrw=
 github.com/ProtonMail/go-crypto v1.3.0/go.mod h1:9whxjD8Rbs29b4XWbB8irEcE8KHMqaR2e7GWU1R+/PE=
-github.com/alauda-mesh/istio v0.0.0-20260828093108-ea51b70af75f h1:GbMGMZAH7iDgkT3JULNgfCh9pLr+jNd5McDTNoLKeAo=
-github.com/alauda-mesh/istio v0.0.0-20260828093108-ea51b70af75f/go.mod h1:5TkjD5mtl1AftJ4RzH2fR3otGnBhFPiE3act1x4be8w=
+github.com/alauda-mesh/istio v0.0.0-20261206095312-9817e46134de h1:bdr+u7QESGYo0helNSPPiU60j/K+aYHWlKIOCKmbZ8E=
+github.com/alauda-mesh/istio v0.0.0-20261206095312-9817e46134de/go.mod h1:5TkjD5mtl1AftJ4RzH2fR3otGnBhFPiE3act1x4be8w=
 github.com/antlr4-go/antlr/v4 v4.13.1 h1:SqQKkuVZ+zWkMMNkjy5FZe5mr5WURWnlpmOuzYWrPrQ=
 github.com/antlr4-go/antlr/v4 v4.13.1/go.mod h1:GKmUxMtwp6ZgGwZSva4eWPC5mS6vUAmOABFgjdkM7Nw=
 github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 h1:DklsrG3dyBCFEj5IhUbnKptjxatkF07cF2ak3yi77so=

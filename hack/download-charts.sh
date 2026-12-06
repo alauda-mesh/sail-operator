@@ -82,7 +82,10 @@ function downloadIstioManifests() {
       file="${url##*/}"
       etag_file="${MANIFEST_DIR}/$file.etag"
       echo "downloading chart from $url"
-      curl -LfO -D - "$url" 2>/dev/null | awk -F': ' '/^etag:/ {print $2}' | tr -d "\"" > "$etag_file"
+      curl -LfO "$url" 2>/dev/null
+      # ETag 用 HEAD 取，和 downloadRequired 的比较方式一致：有的存储（如 Alauda 的包存储桶）GET 响应不带 ETag，
+      # 存成空文件的话每次 make 都会重新下载全部 chart 和 istio 归档。
+      curl -I "$url" 2>/dev/null | awk -F': ' '/^etag:/ {print $2}' | tr -d "\"" > "$etag_file"
 
       echo "extracting charts from $file to ${CHARTS_DIR}"
       tar zxf "$file" -C "${CHARTS_DIR}"
