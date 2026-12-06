@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Modified by Alauda, 2026-11-12: Alauda build targets and settings (alauda-build-all, alauda-update-values, operator name, license notices in the bundle image).
+
 # Save the current, builtin variables so we can filter them out in the `print-variables` target
 OLD_VARS := $(.VARIABLES)
 
@@ -67,12 +69,14 @@ METRIC_PREFIX := $(shell yq eval '.name' chart/values.yaml)
 
 # Linker flags for the go builds
 GO_MODULE = github.com/istio-ecosystem/sail-operator
-LD_EXTRAFLAGS  = -X ${GO_MODULE}/pkg/version.buildVersion=${VERSION}
+VENDOR_LD_EXTRAFLAGS ?=
+LD_EXTRAFLAGS = -X ${GO_MODULE}/pkg/version.buildVersion=${VERSION}
 LD_EXTRAFLAGS += -X ${GO_MODULE}/pkg/version.buildGitRevision=${GIT_REVISION}
 LD_EXTRAFLAGS += -X ${GO_MODULE}/pkg/version.buildTag=${GIT_TAG}
 LD_EXTRAFLAGS += -X ${GO_MODULE}/pkg/version.buildStatus=${GIT_STATUS}
 LD_EXTRAFLAGS += -X ${GO_MODULE}/pkg/istioversion.versionsFilename=${VERSIONS_YAML_FILE}
 LD_EXTRAFLAGS += -X ${GO_MODULE}/pkg/analyze.metricPrefix=${METRIC_PREFIX}
+LD_EXTRAFLAGS += $(VENDOR_LD_EXTRAFLAGS)
 
 IS_FIPS_COMPLIANT ?= false # set to true for FIPS compliance
 ifeq ($(IS_FIPS_COMPLIANT), true)
@@ -182,6 +186,7 @@ BUNDLE_GEN_FLAGS ?= -q --overwrite --version $(VERSION) $(BUNDLE_METADATA_OPTS)
 # Make sure to enable this before creating a release as it's a requirement for disconnected environments.
 # Currently we keep this disabled for local development and only enable this in the release GH action.
 USE_IMAGE_DIGESTS ?= false
+GENERATE_RELATED_IMAGES ?= false
 ifeq ($(USE_IMAGE_DIGESTS), true)
 	BUNDLE_GEN_FLAGS += --use-image-digests
 endif
@@ -569,6 +574,18 @@ ifeq ($(PATCH_HELM_VALUES), true)
 endif
 	@hack/gen-images-go.sh ${HELM_VALUES_FILE}
 
+.PHONY: alauda-update-values
+alauda-update-values: VERSIONS_YAML_FILE := alauda-versions.yaml
+alauda-update-values: download-istio-charts # pull the charts first as they are required by patch-values.sh
+	sed -i -e "s/^\(version: \).*$$/\1${VERSION}/g" \
+	       -e "s/^\(appVersion: \).*$$/\1\"${VERSION}\"/g" chart/Chart.yaml
+	sed -i -e "s|^\(image: \).*$$|\1${IMAGE}|g" \
+	       -e "s/^\(  version: \).*$$/\1${VERSION}/g" chart/values.yaml
+	# adding all component images to values
+	# when building the bundle, helm generated base CSV is passed to the operator-sdk. With USE_IMAGE_DIGESTS=true, operator-sdk replaces all pullspecs with tags by digests and adds spec.relatedImages field automatically
+	@hack/patch-values.sh ${HELM_VALUES_FILE}
+	@hack/patch-values.sh chart/values.yaml
+
 .PHONY: update-istio
 update-istio: ## Update the Istio commit hash in the 'latest' entry in versions.yaml to the latest commit in the branch.
 	@hack/update-istio.sh
@@ -721,10 +738,15 @@ OCP ?= false
 .PHONY: bundle
 bundle: gen-all-except-bundle helm operator-sdk ## Generate bundle manifests and metadata, then validate generated files.
 	$(HELM) template chart chart $(HELM_TEMPL_DEF_FLAGS) --set image='$(IMAGE)' --set bundleGeneration=true | $(OPERATOR_SDK) generate bundle $(BUNDLE_GEN_FLAGS)
+	# Alauda: the bundle image carries the license and the list of downstream changes; operator-sdk regenerates bundle.Dockerfile
+	@grep -q '^COPY LICENSE /licenses/LICENSE$$' bundle.Dockerfile || \
+		printf '\n# Alauda: license notices\nCOPY LICENSE /licenses/LICENSE\nCOPY alauda/MODIFICATIONS /licenses/MODIFICATIONS\n' >>bundle.Dockerfile
 
 # operator sdk does not generate sorted relatedImages, we need to sort it here
 ifeq ($(USE_IMAGE_DIGESTS), true)
 	yq -i '.spec.relatedImages |= sort_by(.name)' bundle/manifests/$(OPERATOR_NAME).clusterserviceversion.yaml
+else ifeq ($(GENERATE_RELATED_IMAGES), true)
+	@hack/alauda-patch-csv.sh bundle/manifests/$(OPERATOR_NAME).clusterserviceversion.yaml ${HELM_VALUES_FILE}
 endif
 	# update CSV's spec.customresourcedefinitions.owned field. ideally we could do this straight in ./bundle, but
 	# sadly this is only possible if the file lives in a `bases` directory

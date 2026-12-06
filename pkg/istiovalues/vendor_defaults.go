@@ -12,11 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2025-08-01: allow disabling the vendor defaults with USE_VENDOR_DEFAULTS=false.
+
 package istiovalues
 
 import (
 	_ "embed"
 	"fmt"
+	"os"
 	"strings"
 
 	v1 "github.com/istio-ecosystem/sail-operator/api/v1"
@@ -32,7 +35,9 @@ var (
 )
 
 func init() {
-	vendorDefaults = MustParseVendorDefaultsYAML(vendorDefaultsYAML)
+	if os.Getenv("USE_VENDOR_DEFAULTS") != "false" {
+		vendorDefaults = MustParseVendorDefaultsYAML(vendorDefaultsYAML)
+	}
 }
 
 func MustParseVendorDefaultsYAML(defaultsYAML []byte) map[string]map[string]any {

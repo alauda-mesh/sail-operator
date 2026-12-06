@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-12-05: test with an EOL version that the Alauda matrix also lists.
+
 package istiorevision
 
 import (
@@ -52,7 +54,7 @@ func TestReconcile(t *testing.T) {
 				Name: "default",
 			},
 			Spec: v1.IstioRevisionSpec{
-				Version:   "v1.28.10",
+				Version:   "v1.28.6", // 上游 versions.yaml 和 alauda-versions.yaml 里都是 EOL
 				Namespace: "istio-system",
 				Values: &v1.Values{
 					Global: &v1.GlobalConfig{

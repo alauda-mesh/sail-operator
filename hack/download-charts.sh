@@ -14,6 +14,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Modified by Alauda, 2026-11-09: download the charts of this distribution, take ETags with HEAD, apply the Alauda chart metadata.
+
 set -e -u -o pipefail
 
 : "${ISTIO_VERSION_NAME:=$1}"
@@ -93,7 +95,10 @@ function downloadIstioManifests() {
       file="${url##*/}"
       etag_file="${MANIFEST_DIR}/$file.etag"
       echo "downloading chart from $url"
-      curl -LfO -D - "$url" 2>/dev/null | awk -F': ' '/^etag:/ {print $2}' | tr -d "\"" > "$etag_file"
+      curl -LfO "$url" 2>/dev/null
+      # ETag 用 HEAD 取，和 downloadRequired 的比较方式一致：有的存储（如 Alauda 的包存储桶）GET 响应不带 ETag，
+      # 存成空文件的话每次 make 都会重新下载全部 chart 和 istio 归档。
+      curl -I "$url" 2>/dev/null | awk -F': ' '/^etag:/ {print $2}' | tr -d "\"" > "$etag_file"
 
       echo "extracting charts from $file to ${CHARTS_DIR}"
       tar zxf "$file" -C "${CHARTS_DIR}"
@@ -301,6 +306,7 @@ function versionIsBelow() {
 
 if ! downloadRequired && [ "${FORCE_DOWNLOADS}" != "true" ] ; then
   echo "${ISTIO_VERSION_NAME} charts are up to date. Skipping downloads"
+  bash "${REPO_ROOT}/alauda/patch-chart-metadata.sh" "${CHARTS_DIR}"
   exit 0
 fi
 downloadIstioManifests
@@ -309,3 +315,4 @@ replaceChartsNSForAlphaRelease
 normalizeChartHub
 convertIstioProfiles
 createRevisionTagChart
+bash "${REPO_ROOT}/alauda/patch-chart-metadata.sh" "${CHARTS_DIR}"

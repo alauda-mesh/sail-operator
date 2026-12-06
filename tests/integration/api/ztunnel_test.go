@@ -14,6 +14,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-12-05: skip the FIPS test of Istio < 1.30 when this build ships no such version.
+
 package integration
 
 import (
@@ -204,6 +206,10 @@ var _ = Describe("ZTunnel FIPS", Label("ztunnel", "fips"), Ordered, func() {
 
 	// TODO: Remove this test when Istio 1.29 goes out of support
 	It("sets TLS12_ENABLED on the ztunnel DaemonSet when FipsEnabled is true and version < 1.30", func() {
+		// alauda 矩阵里没有可安装的 1.30 以下版本时跳过（CRD 枚举也不接受 v1.29.3）
+		if _, ok := istioversion.Map["v1.29.3"]; !ok || istioversion.IsEOLVersion("v1.29.3") {
+			Skip("v1.29.3 is not an installable version in this build")
+		}
 		originalFipsEnabled := istiovalues.FipsEnabled
 		DeferCleanup(func() {
 			istiovalues.FipsEnabled = originalFipsEnabled

@@ -1,3 +1,4 @@
+<!-- Modified by Alauda, 2026-11-09: Alauda product information and the Istio trademark notice. -->
 # About the Sail Operator
 
 The Sail Operator is able to install and manage the lifecycle of the Istio 
@@ -209,3 +210,8 @@ For installation steps, refer to the following [link](../docs/common/istio-addon
 1. Click **Delete Project**.
 1. At the prompt to confirm the action, enter the name of the project.
 1. Click **Delete**.
+
+## Trademark notice
+
+Istio® is a registered trademark of The Linux Foundation.
+Alauda is an independent vendor. This product is not affiliated with, endorsed by, or sponsored by The Linux Foundation. All trademarks are the property of their respective owners and are used here for identification purposes only.

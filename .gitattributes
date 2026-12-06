@@ -1,3 +1,4 @@
+# Modified by Alauda, 2025-08-01: keep the CRLF line endings of the downloaded chart ETag files.
 *.descriptor      linguist-generated=true
 *.descriptor      -diff -merge
 *.descriptor_set  linguist-generated=true
@@ -14,3 +15,4 @@ vendor/**  linguist-vendored
 common/**  linguist-vendored
 archive/**  linquist-vendored
 **/vmlinux.h  linquist-vendored
+resources/**/*.etag text eol=crlf

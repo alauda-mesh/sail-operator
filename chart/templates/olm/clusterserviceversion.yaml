@@ -1,3 +1,4 @@
+{{/* Modified by Alauda, 2026-11-09: Alauda maintainer, keywords and the Istio trademark notice in the CSV. */}}
 # We only include the CSV template
 {{ if .Values.bundleGeneration }}
 apiVersion: operators.coreos.com/v1alpha1
@@ -14,7 +15,7 @@ metadata:
     capabilities: {{ .Values.csv.capabilities }}
     categories: {{ .Values.csv.categories }}
     containerImage: {{ .Values.image }}
-    description: {{ .Values.csv.description }}
+    description: {{ .Values.csv.description | quote }}
     operators.operatorframework.io/internal-objects: '["trafficextensions.extensions.istio.io","wasmplugins.extensions.istio.io","destinationrules.networking.istio.io","envoyfilters.networking.istio.io","gateways.networking.istio.io","proxyconfigs.networking.istio.io","serviceentries.networking.istio.io","sidecars.networking.istio.io","virtualservices.networking.istio.io","workloadentries.networking.istio.io","workloadgroups.networking.istio.io","authorizationpolicies.security.istio.io","peerauthentications.security.istio.io","requestauthentications.security.istio.io","telemetries.telemetry.istio.io"]'
     repository: https://github.com/istio-ecosystem/sail-operator
     support: {{ .Values.csv.support }}
@@ -54,10 +55,9 @@ spec:
   - name: Istio Project
     url: https://istio.io
   maintainers:
-  - email: istio-feedback@redhat.com
-    name: OpenShift Service Mesh Team
+{{ toYaml .Values.csv.maintainers | indent 2 }}
   maturity: alpha
   provider:
-    name: Red Hat, Inc.
+    name: {{ .Values.csv.provider.name }}
   version: {{ .Values.csv.version }}
 {{ end }}

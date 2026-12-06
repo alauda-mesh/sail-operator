@@ -1,0 +1,892 @@
+apiVersion: operators.coreos.com/v1alpha1
+kind: ClusterServiceVersion
+metadata:
+  annotations:
+    alm-examples: |-
+      [
+        {
+          "apiVersion": "sailoperator.io/v1",
+          "kind": "Istio",
+          "metadata": {
+            "name": "default"
+          },
+          "spec": {
+            "namespace": "istio-system",
+            "updateStrategy": {
+              "inactiveRevisionDeletionGracePeriodSeconds": 30,
+              "type": "InPlace"
+            },
+            "version": "v1.31.5"
+          }
+        },
+        {
+          "apiVersion": "sailoperator.io/v1",
+          "kind": "IstioCNI",
+          "metadata": {
+            "name": "default"
+          },
+          "spec": {
+            "namespace": "istio-cni",
+            "version": "v1.31.5"
+          }
+        },
+        {
+          "apiVersion": "sailoperator.io/v1",
+          "kind": "ZTunnel",
+          "metadata": {
+            "name": "default"
+          },
+          "spec": {
+            "namespace": "ztunnel",
+            "version": "v1.31.5"
+          }
+        }
+      ]
+    capabilities: Seamless Upgrades
+    categories: Integration & Delivery, Networking, Security
+    containerImage: registry-dev.alauda.io/service-mesh/servicemesh-operator2:2.3.0
+    createdAt: "2026-12-05T15:28:36Z"
+    description: |-
+      Alauda Service Mesh v2 enables you to install, configure, and manage an instance of Alauda Service Mesh. Alauda Service Mesh is based on the open source Istio project.
+
+      Istio® is a registered trademark of The Linux Foundation.
+      Alauda is an independent vendor. This product is not affiliated with, endorsed by, or sponsored by The Linux Foundation. All trademarks are the property of their respective owners and are used here for identification purposes only.
+    operatorframework.io/suggested-namespace: sail-operator
+    operators.operatorframework.io/builder: operator-sdk-v1.42.3
+    operators.operatorframework.io/internal-objects: '["trafficextensions.extensions.istio.io","wasmplugins.extensions.istio.io","destinationrules.networking.istio.io","envoyfilters.networking.istio.io","gateways.networking.istio.io","proxyconfigs.networking.istio.io","serviceentries.networking.istio.io","sidecars.networking.istio.io","virtualservices.networking.istio.io","workloadentries.networking.istio.io","workloadgroups.networking.istio.io","authorizationpolicies.security.istio.io","peerauthentications.security.istio.io","requestauthentications.security.istio.io","telemetries.telemetry.istio.io"]'
+    operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
+    provider: '{"zh":"平台", "en": "platform"}'
+    provider-type: platform
+    repository: https://github.com/istio-ecosystem/sail-operator
+    support: Alauda
+  labels:
+    operatorframework.io/arch.amd64: supported
+    operatorframework.io/arch.arm64: supported
+  name: servicemesh-operator2.v2.3.0
+  namespace: placeholder
+spec:
+  apiservicedefinitions: {}
+  customresourcedefinitions:
+    owned:
+      - kind: TrafficExtension
+        name: trafficextensions.extensions.istio.io
+        version: v1alpha1
+      - kind: WasmPlugin
+        name: wasmplugins.extensions.istio.io
+        version: v1alpha1
+      - kind: DestinationRule
+        name: destinationrules.networking.istio.io
+        version: v1
+      - kind: DestinationRule
+        name: destinationrules.networking.istio.io
+        version: v1alpha3
+      - kind: DestinationRule
+        name: destinationrules.networking.istio.io
+        version: v1beta1
+      - kind: EnvoyFilter
+        name: envoyfilters.networking.istio.io
+        version: v1alpha3
+      - kind: Gateway
+        name: gateways.networking.istio.io
+        version: v1
+      - kind: Gateway
+        name: gateways.networking.istio.io
+        version: v1alpha3
+      - kind: Gateway
+        name: gateways.networking.istio.io
+        version: v1beta1
+      - kind: ProxyConfig
+        name: proxyconfigs.networking.istio.io
+        version: v1beta1
+      - kind: ServiceEntry
+        name: serviceentries.networking.istio.io
+        version: v1
+      - kind: ServiceEntry
+        name: serviceentries.networking.istio.io
+        version: v1alpha3
+      - kind: ServiceEntry
+        name: serviceentries.networking.istio.io
+        version: v1beta1
+      - kind: Sidecar
+        name: sidecars.networking.istio.io
+        version: v1
+      - kind: Sidecar
+        name: sidecars.networking.istio.io
+        version: v1alpha3
+      - kind: Sidecar
+        name: sidecars.networking.istio.io
+        version: v1beta1
+      - kind: VirtualService
+        name: virtualservices.networking.istio.io
+        version: v1
+      - kind: VirtualService
+        name: virtualservices.networking.istio.io
+        version: v1alpha3
+      - kind: VirtualService
+        name: virtualservices.networking.istio.io
+        version: v1beta1
+      - kind: WorkloadEntry
+        name: workloadentries.networking.istio.io
+        version: v1
+      - kind: WorkloadEntry
+        name: workloadentries.networking.istio.io
+        version: v1alpha3
+      - kind: WorkloadEntry
+        name: workloadentries.networking.istio.io
+        version: v1beta1
+      - kind: WorkloadGroup
+        name: workloadgroups.networking.istio.io
+        version: v1
+      - kind: WorkloadGroup
+        name: workloadgroups.networking.istio.io
+        version: v1alpha3
+      - kind: WorkloadGroup
+        name: workloadgroups.networking.istio.io
+        version: v1beta1
+      - kind: ZTunnel
+        name: ztunnels.sailoperator.io
+        version: v1alpha1
+      - kind: AuthorizationPolicy
+        name: authorizationpolicies.security.istio.io
+        version: v1
+      - kind: AuthorizationPolicy
+        name: authorizationpolicies.security.istio.io
+        version: v1beta1
+      - kind: PeerAuthentication
+        name: peerauthentications.security.istio.io
+        version: v1
+      - kind: PeerAuthentication
+        name: peerauthentications.security.istio.io
+        version: v1beta1
+      - kind: RequestAuthentication
+        name: requestauthentications.security.istio.io
+        version: v1
+      - kind: RequestAuthentication
+        name: requestauthentications.security.istio.io
+        version: v1beta1
+      - kind: Telemetry
+        name: telemetries.telemetry.istio.io
+        version: v1
+      - kind: Telemetry
+        name: telemetries.telemetry.istio.io
+        version: v1alpha1
+      - description: IstioCNI represents a deployment of the Istio CNI component.
+        displayName: Istio CNI
+        kind: IstioCNI
+        name: istiocnis.sailoperator.io
+        specDescriptors:
+          - description: |-
+              Defines the version of Istio to install.
+              Must be one of: v1.31-latest, v1.31.5, v1.30-latest, v1.30.4.
+            displayName: Istio Version
+            path: version
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:fieldGroup:General
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.31-latest
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.5
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.30-latest
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.30.4
+          - description: Namespace to which the Istio CNI component should be installed. Note that this field is immutable.
+            displayName: Namespace
+            path: namespace
+            x-descriptors:
+              - urn:alm:descriptor:io.kubernetes:Namespace
+          - description: |-
+              The built-in installation configuration profile to use.
+              The 'default' profile is always applied. On OpenShift, the 'openshift' profile is also applied on top of 'default'.
+              Must be one of: ambient, default, demo, empty, openshift, openshift-ambient, preview, remote, stable.
+            displayName: Profile
+            path: profile
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:fieldGroup:General
+              - urn:alm:descriptor:com.tectonic.ui:select:ambient
+              - urn:alm:descriptor:com.tectonic.ui:select:default
+              - urn:alm:descriptor:com.tectonic.ui:select:demo
+              - urn:alm:descriptor:com.tectonic.ui:select:empty
+              - urn:alm:descriptor:com.tectonic.ui:select:openshift
+              - urn:alm:descriptor:com.tectonic.ui:select:openshift-ambient
+              - urn:alm:descriptor:com.tectonic.ui:select:preview
+              - urn:alm:descriptor:com.tectonic.ui:select:remote
+              - urn:alm:descriptor:com.tectonic.ui:select:stable
+          - description: Defines the values to be passed to the Helm charts when installing Istio CNI.
+            displayName: Helm Values
+            path: values
+        version: v1
+      - description: |-
+          IstioRevision represents a single revision of an Istio Service Mesh deployment.
+          Users shouldn't create IstioRevision objects directly. Instead, they should
+          create an Istio object and allow the operator to create the underlying
+          IstioRevision object(s).
+        displayName: Istio Revision
+        kind: IstioRevision
+        name: istiorevisions.sailoperator.io
+        specDescriptors:
+          - description: |-
+              Defines the version of Istio to install.
+              Must be one of: v1.31.5, v1.30.4.
+            displayName: Istio Version
+            path: version
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:fieldGroup:General
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.5
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.30.4
+          - description: Namespace to which the Istio components should be installed.
+            displayName: Namespace
+            path: namespace
+            x-descriptors:
+              - urn:alm:descriptor:io.kubernetes:Namespace
+          - description: Defines the values to be passed to the Helm charts when installing Istio.
+            displayName: Helm Values
+            path: values
+        version: v1
+      - description: IstioRevisionTag references an Istio or IstioRevision object and serves as an alias for sidecar injection. It can be used to manage stable revision tags without having to use istioctl or helm directly. See https://istio.io/latest/docs/setup/upgrade/canary/#stable-revision-labels for more information on the concept.
+        displayName: Istio Revision Tag
+        kind: IstioRevisionTag
+        name: istiorevisiontags.sailoperator.io
+        version: v1
+      - description: |-
+          Istio represents an Istio Service Mesh deployment consisting of one or more
+          control plane instances (represented by one or more IstioRevision objects).
+          To deploy an Istio Service Mesh, a user creates an Istio object with the
+          desired Istio version and configuration. The operator then creates
+          an IstioRevision object, which in turn creates the underlying Deployment
+          objects for istiod and other control plane components, similar to how a
+          Deployment object in Kubernetes creates ReplicaSets that create the Pods.
+        displayName: Istio
+        kind: Istio
+        name: istios.sailoperator.io
+        specDescriptors:
+          - description: "Type of strategy to use. Can be \"InPlace\" or \"RevisionBased\". When the \"InPlace\" strategy\nis used, the existing Istio control plane is updated in-place. The workloads therefore\ndon't need to be moved from one control plane instance to another. When the \"RevisionBased\"\nstrategy is used, a new Istio control plane instance is created for every change to the\nIstio.spec.version field. The old control plane remains in place until all workloads have\nbeen moved to the new control plane instance.\n\nThe \"InPlace\" strategy is the default.\tTODO: change default to \"RevisionBased\""
+            displayName: Type
+            path: updateStrategy.type
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:select:InPlace
+              - urn:alm:descriptor:com.tectonic.ui:select:RevisionBased
+          - description: |-
+              Defines the version of Istio to install.
+              Must be one of: v1.31-latest, v1.31.5, v1.30-latest, v1.30.4.
+            displayName: Istio Version
+            path: version
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:fieldGroup:General
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.31-latest
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.5
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.30-latest
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.30.4
+          - description: |-
+              Defines how many seconds the operator should wait before removing a non-active revision after all
+              the workloads have stopped using it. You may want to set this value on the order of minutes.
+              The minimum is 0 and the default value is 30.
+            displayName: Inactive Revision Deletion Grace Period (seconds)
+            path: updateStrategy.inactiveRevisionDeletionGracePeriodSeconds
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:number
+          - description: |-
+              Defines whether the workloads should be moved from one control plane instance to another
+              automatically. If updateWorkloads is true, the operator moves the workloads from the old
+              control plane instance to the new one after the new control plane is ready.
+              If updateWorkloads is false, the user must move the workloads manually by updating the
+              istio.io/rev labels on the namespace and/or the pods.
+              Defaults to false.
+            displayName: Update Workloads Automatically
+            path: updateStrategy.updateWorkloads
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:booleanSwitch
+          - description: Namespace to which the Istio components should be installed. Note that this field is immutable.
+            displayName: Namespace
+            path: namespace
+            x-descriptors:
+              - urn:alm:descriptor:io.kubernetes:Namespace
+          - description: |-
+              The built-in installation configuration profile to use.
+              The 'default' profile is always applied. On OpenShift, the 'openshift' profile is also applied on top of 'default'.
+              Must be one of: ambient, default, demo, empty, openshift, openshift-ambient, preview, remote, stable.
+            displayName: Profile
+            path: profile
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:fieldGroup:General
+              - urn:alm:descriptor:com.tectonic.ui:select:ambient
+              - urn:alm:descriptor:com.tectonic.ui:select:default
+              - urn:alm:descriptor:com.tectonic.ui:select:demo
+              - urn:alm:descriptor:com.tectonic.ui:select:empty
+              - urn:alm:descriptor:com.tectonic.ui:select:openshift
+              - urn:alm:descriptor:com.tectonic.ui:select:openshift-ambient
+              - urn:alm:descriptor:com.tectonic.ui:select:preview
+              - urn:alm:descriptor:com.tectonic.ui:select:remote
+              - urn:alm:descriptor:com.tectonic.ui:select:stable
+          - description: Defines the update strategy to use when the version in the Istio CR is updated.
+            displayName: Update Strategy
+            path: updateStrategy
+          - description: Defines the values to be passed to the Helm charts when installing Istio.
+            displayName: Helm Values
+            path: values
+        version: v1
+      - description: ZTunnel represents a deployment of the Istio ztunnel component.
+        displayName: ZTunnel
+        kind: ZTunnel
+        name: ztunnels.sailoperator.io
+        specDescriptors:
+          - description: |-
+              Defines the version of Istio to install.
+              Must be one of: v1.31-latest, v1.31.5, v1.30-latest, v1.30.4.
+            displayName: Istio Version
+            path: version
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:fieldGroup:General
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.31-latest
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.5
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.30-latest
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.30.4
+          - description: Namespace to which the Istio ztunnel component should be installed.
+            displayName: Namespace
+            path: namespace
+            x-descriptors:
+              - urn:alm:descriptor:io.kubernetes:Namespace
+          - description: Defines the values to be passed to the Helm charts when installing Istio ztunnel.
+            displayName: Helm Values
+            path: values
+        version: v1
+  description: |-
+    Alauda Service Mesh is a platform that provides behavioral insight and operational control over a service mesh, providing a uniform way to connect, secure, and monitor microservice applications.
+
+    Alauda Service Mesh v2 requires Multus CNI to be installed, and default values for `Istio` and `IstioCNI` have been configured accordingly.
+    If different configurations are required, they must be overridden in the `Istio` or `IstioCNI` resources.
+
+    **`Istio`**
+
+    ```
+    pilot:
+      cni:
+        enabled: true
+        provider: multus
+    ```
+
+    **`IstioCNI`**
+
+    ```
+    cni:
+      chained: false
+      provider: multus
+      cniConfFileName: istio-cni.conf
+    ```
+
+    Istio® is a registered trademark of The Linux Foundation.
+    Alauda is an independent vendor. This product is not affiliated with, endorsed by, or sponsored by The Linux Foundation. All trademarks are the property of their respective owners and are used here for identification purposes only.
+  displayName: Alauda Service Mesh v2
+  icon:
+    - base64data: PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMCIgd2lkdGg9IjEwMjQuMDAwMDAwcHQiIGhlaWdodD0iMTAyNC4wMDAwMDBwdCIgdmlld0JveD0iMCAwIDEwMjQuMDAwMDAwIDEwMjQuMDAwMDAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0Ij4KPG1ldGFkYXRhPgpDcmVhdGVkIGJ5IHBvdHJhY2UgMS4xNiwgd3JpdHRlbiBieSBQZXRlciBTZWxpbmdlciAyMDAxLTIwMTkKPC9tZXRhZGF0YT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcuNDc5OTksLTcuNDc5OTkpIHNjYWxlKDEuMDEyNjMpIHRyYW5zbGF0ZSgtNDYuMDMzLC00NC45NDUpIHNjYWxlKDEuMDg4KSB0cmFuc2xhdGUoMC4wMDAwMDAsMTAyNC4wMDAwMDApIHNjYWxlKDAuMTAwMDAwLC0wLjEwMDAwMCkiIGZpbGw9IiMwMDdBRjUiIHN0cm9rZT0ibm9uZSI+CjxwYXRoIGQ9Ik00ODA4IDg4ODAgYy03MyAtMjIgLTE1NSAtOTkgLTE5MiAtMTc5IGwtMjEgLTQ2IC01IC02MjUgLTUgLTYyNSAtMjEgLTQ2IGMtMTIgLTI2IC00MCAtNjUgLTYxIC04NiAtMjIgLTIyIC02MSAtNTAgLTg3IC02MyBsLTQ4IC0yMyAtOTYgLTEgLTk3IC0xIC01IDMzMCAtNSAzMzAgLTIzIDU3IGMtMTMgMzIgLTQzIDg0IC02NiAxMTYgLTI0IDMyIC02MyA3NSAtODcgOTQgLTI0IDIwIC02OCA0OCAtOTggNjMgLTI5IDE0IC04MyAzMyAtMTIwIDQxIGwtNjYgMTQgLTkzNiAwIC05MzYgMCAtNzggLTIwIGMtNDMgLTExIC05OSAtMzIgLTEyNCAtNDcgLTI1IC0xNSAtNzEgLTUxIC0xMDIgLTgwIGwtNTcgLTU0IC0zMCAtNTcgYy0xNiAtMzEgLTM3IC04MSAtNDYgLTExMSBsLTE2IC01NSAwIC01NDEgMCAtNTQxIDI2IC01MiAyNSAtNTEgMzcgLTMyIGMyMCAtMTggNjEgLTQ0IDkyIC01OCBsNTUgLTI2IDExMzggLTMgMTEzOCAtMiA1MiAxNSBjMjkgOCA3NSAzMSAxMDMgNTAgMjcgMTkgNjAgNDggNzMgNjUgMjYgMzYgNTEgMTAyIDUxIDEzNyBsMCAyNSA5OCAtNCA5OCAtNCA1OCAtMjkgNTcgLTI5IDMxIC0zNSBjMTcgLTE5IDQxIC01NyA1NCAtODUgbDI0IC01MSAwIC0xODIxIDAgLTE4MjIgLTIwIC02MyBjLTEwIC0zNSAtMzUgLTkxIC01NSAtMTI0IGwtMzUgLTYwIC01NSAtNTEgYy0zMSAtMjggLTgxIC02NSAtMTEzIC04MiAtMzEgLTE2IC04MSAtMzcgLTExMSAtNDYgbC01NSAtMTYgLTcyMCAwIC03MjEgMCAtNzAgLTEwIC03MCAtMTEgLTY0IC0zMCBjLTM2IC0xNiAtODQgLTQ2IC0xMDggLTY1IC0yNCAtMjAgLTYxIC02MiAtODMgLTkzIC0yMSAtMzIgLTQ5IC04NyAtNjIgLTEyMiBsLTIzIC02NCAwIC0yODUgMCAtMjg1IDI1IC00NSAyNSAtNDQgNDkgLTMxIDQ5IC0zMCAyNzE2IC0zIGMxNDk0IC0yIDI3MzUgMCAyNzU3IDMgbDQyIDYgNDUgMzAgNDYgMzAgMjMgNDcgMjMgNDcgMCAyNzUgMCAyNzUgLTIzIDY2IGMtMTIgMzYgLTM2IDg3IC01MiAxMTIgLTE2IDI2IC01MSA2NyAtNzcgOTMgbC00OCA0NSAtNzAgMzQgLTcwIDM1IC02NSAxMCAtNjUgMTAgLTcyNSAwIC03MjUgMCAtNTIgMTQgYy03OCAyMSAtMTUyIDU4IC0yMTEgMTA3IGwtNTQgNDQgLTQ1IDY4IC00NSA2OCAtMjIgNjcgLTIxIDY3IDAgNzc1IDAgNzc1IDI2IDU1IGMxNCAzMCA0MCA3MCA1OSA4OCAxOCAxOCA1NiA0NSA4NCA1OSBsNTEgMjcgMTAwIDQgMTAwIDQgMTMgLTUzIDEyIC01NCAyOCAtNDAgMjggLTQwIDU0IC0zNyA1NSAtMzggNjAgLTE1IDU5IC0xNSAxMTAxIDAgMTEwMCAwIDUzIDE0IGMyOSA4IDcyIDI2IDk2IDQwIDI0IDE0IDU4IDQyIDc2IDYzIDE4IDIwIDQxIDU2IDUyIDgwIGwxOSA0MiAtMyA1MjggLTMgNTI4IC0zNCA3OSAtMzQgNzkgLTYzIDY3IC02NCA2NyAtNTggMzEgYy0zMiAxNyAtODUgMzggLTExNyA0NyBsLTU5IDE1IC05NjYgMCAtOTY2IDAgLTU5IC0xNSBjLTMyIC05IC04MSAtMjggLTEwOSAtNDMgLTI3IC0xNSAtNzMgLTQ4IC0xMDEgLTc0IC0yOCAtMjYgLTY4IC03MyAtODggLTEwNSBsLTM2IC01OSAtMjAgLTc0IC0yMSAtNzUgMCAtMjc5IDAgLTI3OSAtOTcgNSAtOTggNSAtNDYgMjAgYy0yNiAxMiAtNjYgMzggLTg5IDU5IGwtNDMgMzkgLTI2IDU1IC0yNiA1NSAtNSAxNjgwIC01IDE2ODAgLTIzIDQyIGMtMTIgMjMgLTM1IDU3IC01MSA3NiAtMTYgMTggLTU0IDQ2IC04MyA2MyBsLTUzIDI5IC0zMDAgMiAtMzAwIDIgLTI3IC05eiIgZmlsbD0iIzAwN0FGNSIgc3Ryb2tlPSJub25lIiAvPgo8cGF0aCBkPSJNMTM4MCA2MTg2IGwwIC0yMTIgMTYgLTU1IGMzMiAtMTEwIDExMCAtMjE1IDIwNyAtMjc5IGw2MiAtNDAgNjQgLTIwIDYzIC0yMCA5ODIgMCA5ODIgMCA1NSAxNiBjNjAgMTggMTI1IDUyIDE4MyA5OCAyMSAxNyA1OCA1OCA4MiA5MSBsNDMgNjEgMjUgNzYgMjYgNzcgMCAyMTAgYzAgMTE2IC0yIDIxMSAtNSAyMTEgLTMgMCAtMjIgLTExIC00MyAtMjUgLTIwIC0xMyAtNjQgLTM1IC05NyAtNDcgbC02MCAtMjMgLTExNjAgLTMgLTExNjAgLTMgLTU4IDEyIGMtMzIgNyAtOTIgMjkgLTEzMyA0OSBsLTc0IDM4IDAgLTIxMnoiIGZpbGw9IiM2NkFGRjkiIHN0cm9rZT0ibm9uZSIgLz4KPHBhdGggZD0iTTYwODAgNDEwNyBsMCAtMjAzIDE1IC01OSBjOSAtMzIgMzAgLTg2IDQ4IC0xMTkgbDMxIC02MSA2MSAtNjAgNjEgLTYwIDU0IC0yNyBjMzAgLTE1IDgyIC0zNCAxMTUgLTQzIGw1OSAtMTUgOTUzIDAgOTUyIDAgNTMgMTEgYzI5IDYgODIgMjUgMTE4IDQyIGw2NSAzMCA2NiA2NiA2NiA2NiAzMSA2NSBjMTcgMzYgMzYgODYgNDEgMTEwIGwxMSA0NSAwIDIwNyAwIDIwOCAtNDUgLTI5IGMtMjUgLTE2IC03OCAtMzkgLTExNyAtNTIgbC03MyAtMjQgLTExNjUgMCAtMTE2NSAwIC02NyAyMiBjLTM3IDEzIC05MCAzNiAtMTE4IDUzIGwtNTAgMjkgMCAtMjAyeiIgZmlsbD0iIzY2QUZGOSIgc3Ryb2tlPSJub25lIiAvPgo8L2c+Cjwvc3ZnPg==
+      mediatype: image/svg+xml
+  install:
+    spec:
+      clusterPermissions:
+        - rules:
+            - apiGroups:
+                - authentication.k8s.io
+              resources:
+                - tokenreviews
+              verbs:
+                - create
+            - apiGroups:
+                - authorization.k8s.io
+              resources:
+                - subjectaccessreviews
+              verbs:
+                - create
+            - apiGroups:
+                - ""
+              resources:
+                - configmaps
+                - endpoints
+                - events
+                - namespaces
+                - nodes
+                - persistentvolumeclaims
+                - pods
+                - replicationcontrollers
+                - resourcequotas
+                - secrets
+                - serviceaccounts
+                - services
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - admissionregistration.k8s.io
+              resources:
+                - mutatingwebhookconfigurations
+                - validatingadmissionpolicies
+                - validatingadmissionpolicybindings
+                - validatingwebhookconfigurations
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - apiextensions.k8s.io
+              resources:
+                - customresourcedefinitions
+              verbs:
+                - get
+                - list
+                - watch
+            - apiGroups:
+                - apps
+              resources:
+                - daemonsets
+                - deployments
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - autoscaling
+              resources:
+                - horizontalpodautoscalers
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - discovery.k8s.io
+              resources:
+                - endpointslices
+              verbs:
+                - get
+                - list
+                - watch
+                - create
+                - update
+                - patch
+                - delete
+            - apiGroups:
+                - k8s.cni.cncf.io
+              resources:
+                - network-attachment-definitions
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - networking.istio.io
+              resources:
+                - envoyfilters
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - networking.k8s.io
+              resources:
+                - networkpolicies
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istiorevisions
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istiorevisions/finalizers
+              verbs:
+                - update
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istiorevisions/status
+              verbs:
+                - get
+                - patch
+                - update
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istiorevisiontags
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istiorevisiontags/finalizers
+              verbs:
+                - update
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istiorevisiontags/status
+              verbs:
+                - get
+                - patch
+                - update
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istiocnis
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istiocnis/finalizers
+              verbs:
+                - update
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istiocnis/status
+              verbs:
+                - get
+                - patch
+                - update
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istios
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istios/finalizers
+              verbs:
+                - update
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - istios/status
+              verbs:
+                - get
+                - patch
+                - update
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - remoteistios
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - remoteistios/finalizers
+              verbs:
+                - update
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - remoteistios/status
+              verbs:
+                - get
+                - patch
+                - update
+            - apiGroups:
+                - policy
+              resources:
+                - poddisruptionbudgets
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - rbac.authorization.k8s.io
+              resources:
+                - clusterrolebindings
+                - clusterroles
+                - rolebindings
+                - roles
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+                - bind
+                - escalate
+            - apiGroups:
+                - security.openshift.io
+              resourceNames:
+                - privileged
+              resources:
+                - securitycontextconstraints
+              verbs:
+                - use
+            - apiGroups:
+                - config.openshift.io
+              resources:
+                - apiservers
+                - clusterversions
+              verbs:
+                - get
+                - list
+                - watch
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - ztunnels
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+                - patch
+                - update
+                - watch
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - ztunnels/finalizers
+              verbs:
+                - update
+            - apiGroups:
+                - sailoperator.io
+              resources:
+                - ztunnels/status
+              verbs:
+                - get
+                - patch
+                - update
+            - apiGroups:
+                - monitoring.coreos.com
+              resources:
+                - servicemonitors
+                - podmonitors
+              verbs:
+                - create
+                - delete
+                - get
+                - list
+          serviceAccountName: servicemesh-operator2
+      deployments:
+        - label:
+            app.kubernetes.io/component: sail-operator
+            app.kubernetes.io/created-by: servicemesh-operator2
+            app.kubernetes.io/instance: servicemesh-operator2
+            app.kubernetes.io/managed-by: helm
+            app.kubernetes.io/name: deployment
+            app.kubernetes.io/part-of: servicemesh-operator2
+            control-plane: servicemesh-operator2
+          name: servicemesh-operator2
+          spec:
+            replicas: 1
+            revisionHistoryLimit: 10
+            selector:
+              matchLabels:
+                app.kubernetes.io/created-by: servicemesh-operator2
+                app.kubernetes.io/part-of: servicemesh-operator2
+                control-plane: servicemesh-operator2
+            strategy: {}
+            template:
+              metadata:
+                annotations:
+                  images.v1_30_4.cni: registry-dev.alauda.io/service-mesh/install-cni:1.30.4-asm-rc.8
+                  images.v1_30_4.istiod: registry-dev.alauda.io/service-mesh/pilot:1.30.4-asm-rc.8
+                  images.v1_30_4.proxy: registry-dev.alauda.io/service-mesh/proxyv2:1.30.4-asm-rc.8
+                  images.v1_30_4.ztunnel: registry-dev.alauda.io/service-mesh/ztunnel:1.30.4-asm-rc.8
+                  images.v1_31_5.cni: registry-dev.alauda.io/service-mesh/install-cni:1.31.5-asm-rc.2
+                  images.v1_31_5.istiod: registry-dev.alauda.io/service-mesh/pilot:1.31.5-asm-rc.2
+                  images.v1_31_5.proxy: registry-dev.alauda.io/service-mesh/proxyv2:1.31.5-asm-rc.2
+                  images.v1_31_5.ztunnel: registry-dev.alauda.io/service-mesh/ztunnel:1.31.5-asm-rc.2
+                  kubectl.kubernetes.io/default-container: sail-operator
+                labels:
+                  app.kubernetes.io/created-by: servicemesh-operator2
+                  app.kubernetes.io/part-of: servicemesh-operator2
+                  control-plane: servicemesh-operator2
+              spec:
+                affinity:
+                  nodeAffinity:
+                    requiredDuringSchedulingIgnoredDuringExecution:
+                      nodeSelectorTerms:
+                        - matchExpressions:
+                            - key: kubernetes.io/arch
+                              operator: In
+                              values:
+                                - amd64
+                                - arm64
+                                - ppc64le
+                                - s390x
+                            - key: kubernetes.io/os
+                              operator: In
+                              values:
+                                - linux
+                containers:
+                  - args:
+                      - --health-probe-bind-address=:8081
+                      - --metrics-bind-address=:8443
+                      - --zap-log-level=info
+                    command:
+                      - /sail-operator
+                    image: registry-dev.alauda.io/service-mesh/servicemesh-operator2:2.3.0
+                    livenessProbe:
+                      httpGet:
+                        path: /healthz
+                        port: 8081
+                      initialDelaySeconds: 15
+                      periodSeconds: 20
+                    name: sail-operator
+                    readinessProbe:
+                      httpGet:
+                        path: /readyz
+                        port: 8081
+                      initialDelaySeconds: 5
+                      periodSeconds: 10
+                    resources:
+                      limits:
+                        cpu: 500m
+                        memory: 1Gi
+                      requests:
+                        cpu: 10m
+                        memory: 64Mi
+                    securityContext:
+                      allowPrivilegeEscalation: false
+                      capabilities:
+                        drop:
+                          - ALL
+                      readOnlyRootFilesystem: true
+                    volumeMounts:
+                      - mountPath: /etc/sail-operator
+                        name: operator-config
+                        readOnly: true
+                      - mountPath: /var/run/secrets/serving-cert
+                        name: serving-cert
+                securityContext:
+                  runAsNonRoot: true
+                serviceAccountName: servicemesh-operator2
+                terminationGracePeriodSeconds: 10
+                volumes:
+                  - name: serving-cert
+                    secret:
+                      defaultMode: 420
+                      optional: true
+                      secretName: serving-cert
+                  - downwardAPI:
+                      defaultMode: 420
+                      items:
+                        - fieldRef:
+                            fieldPath: metadata.annotations
+                          path: config.properties
+                    name: operator-config
+      permissions:
+        - rules:
+            - apiGroups:
+                - ""
+              resources:
+                - configmaps
+              verbs:
+                - get
+                - list
+                - watch
+                - create
+                - update
+                - patch
+                - delete
+            - apiGroups:
+                - coordination.k8s.io
+              resources:
+                - leases
+              verbs:
+                - get
+                - list
+                - watch
+                - create
+                - update
+                - patch
+                - delete
+            - apiGroups:
+                - ""
+              resources:
+                - events
+              verbs:
+                - create
+                - patch
+          serviceAccountName: servicemesh-operator2
+    strategy: deployment
+  installModes:
+    - supported: false
+      type: OwnNamespace
+    - supported: false
+      type: SingleNamespace
+    - supported: false
+      type: MultiNamespace
+    - supported: true
+      type: AllNamespaces
+  keywords:
+    - istio
+    - servicemesh
+  links:
+    - name: Istio Project
+      url: https://istio.io
+  maintainers:
+    - email: ranwang@alauda.io
+      name: Alauda
+  maturity: alpha
+  provider:
+    name: Alauda
+  version: 2.3.0

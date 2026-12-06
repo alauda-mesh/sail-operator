@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2025-05-11: test against the upstream versions.yaml.
+
 package istioversion
 
 import (
@@ -22,6 +24,10 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/stretchr/testify/assert"
 )
+
+func init() {
+	versionsFilename = "versions.yaml"
+}
 
 func TestInit(t *testing.T) {
 	// no need to call init(), since it's called automatically

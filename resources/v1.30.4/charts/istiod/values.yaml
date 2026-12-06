@@ -254,10 +254,10 @@ _internal_defaults_do_not_set:
 
     # Default hub for Istio images.
     # Releases are published to docker hub under 'istio' project.
-    # Dev builds from prow are on registry.istio.io/release.
-    hub: registry.istio.io/release
+    # Dev builds from prow are on registry.istio.io/testing.
+    hub: registry-dev.alauda.io/service-mesh
     # Default tag for Istio images.
-    tag: 1.30.4
+    tag: 1.30.4-asm-rc.8
     # Variant of the image to use.
     # Currently supported are: [debug, distroless]
     variant: ""

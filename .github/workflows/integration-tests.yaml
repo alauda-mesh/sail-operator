@@ -1,6 +1,17 @@
+# Modified by Alauda, 2026-07-26: run once per change, not on both push and pull_request.
 name: integration-tests
 
-on: [push, pull_request]
+on:
+  push:
+    branches:
+      - main
+      - 'release-*'
+    tags:
+      - '**'
+  pull_request:
+
+env:
+  USE_VENDOR_DEFAULTS: "false"
 
 jobs:
   coverage:
