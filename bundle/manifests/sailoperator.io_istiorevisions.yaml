@@ -11040,9 +11040,9 @@ spec:
               version:
                 description: |-
                   Defines the version of Istio to install.
-                  Must be one of: v1.31.5, v1.30.4.
+                  Must be one of: v1.31.6, v1.30.4.
                 enum:
-                - v1.31.5
+                - v1.31.6
                 - v1.30.4
                 - v1.28.6
                 - v1.28.3

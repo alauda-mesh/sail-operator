@@ -37,10 +37,10 @@ const (
 type IstioSpec struct {
 	// +sail:version
 	// Defines the version of Istio to install.
-	// Must be one of: v1.31-latest, v1.31.5, v1.30-latest, v1.30.4.
-	// +operator-sdk:csv:customresourcedefinitions:type=spec,order=1,displayName="Istio Version",xDescriptors={"urn:alm:descriptor:com.tectonic.ui:fieldGroup:General", "urn:alm:descriptor:com.tectonic.ui:select:v1.31-latest", "urn:alm:descriptor:com.tectonic.ui:select:v1.31.5", "urn:alm:descriptor:com.tectonic.ui:select:v1.30-latest", "urn:alm:descriptor:com.tectonic.ui:select:v1.30.4"}
-	// +kubebuilder:validation:Enum=v1.31-latest;v1.31.5;v1.30-latest;v1.30.4;v1.28-latest;v1.28.6;v1.28.3;v1.28.1;v1.26-latest;v1.26.3;v1.24-latest;v1.24.6
-	// +kubebuilder:default=v1.31.5
+	// Must be one of: v1.31-latest, v1.31.6, v1.30-latest, v1.30.4.
+	// +operator-sdk:csv:customresourcedefinitions:type=spec,order=1,displayName="Istio Version",xDescriptors={"urn:alm:descriptor:com.tectonic.ui:fieldGroup:General", "urn:alm:descriptor:com.tectonic.ui:select:v1.31-latest", "urn:alm:descriptor:com.tectonic.ui:select:v1.31.6", "urn:alm:descriptor:com.tectonic.ui:select:v1.30-latest", "urn:alm:descriptor:com.tectonic.ui:select:v1.30.4"}
+	// +kubebuilder:validation:Enum=v1.31-latest;v1.31.6;v1.30-latest;v1.30.4;v1.28-latest;v1.28.6;v1.28.3;v1.28.1;v1.26-latest;v1.26.3;v1.24-latest;v1.24.6
+	// +kubebuilder:default=v1.31.6
 	Version string `json:"version"`
 
 	// Defines the update strategy to use when the version in the Istio CR is updated.
@@ -230,7 +230,7 @@ type Istio struct {
 	// +optional
 	metav1.ObjectMeta `json:"metadata"`
 
-	// +kubebuilder:default={version: "v1.31.5", namespace: "istio-system", updateStrategy: {type:"InPlace"}}
+	// +kubebuilder:default={version: "v1.31.6", namespace: "istio-system", updateStrategy: {type:"InPlace"}}
 	// +optional
 	Spec IstioSpec `json:"spec"`
 

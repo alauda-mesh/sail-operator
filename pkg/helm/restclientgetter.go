@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-12-23: 回移上游 #2671，返回 REST 配置副本。
+
 package helm
 
 import (
@@ -55,8 +57,13 @@ func NewRESTClientGetter(config *rest.Config) genericclioptions.RESTClientGetter
 	return c
 }
 
+// ToRESTConfig returns a copy of the config. Callers may modify the returned
+// config: kubectl's ClientForMapping, which Helm uses for every resource, sets
+// GroupVersion and APIPath on it. The getter is shared by all reconcilers, so
+// returning the shared config lets concurrent reconciles overwrite each other's
+// GroupVersion and send requests to the wrong API group.
 func (c *restClientGetter) ToRESTConfig() (*rest.Config, error) {
-	return c.config, nil
+	return rest.CopyConfig(c.config), nil
 }
 
 func (c *restClientGetter) ToDiscoveryClient() (discovery.CachedDiscoveryInterface, error) {

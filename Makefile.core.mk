@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Modified by Alauda, 2026-11-12: Alauda build targets and settings (alauda-build-all, alauda-update-values, operator name, license notices in the bundle image).
+# Modified by Alauda, 2026-12-23: Alauda build targets and settings (alauda-build-all, alauda-update-values, operator name, license notices in the bundle image).
 
 # Save the current, builtin variables so we can filter them out in the `print-variables` target
 OLD_VARS := $(.VARIABLES)
@@ -640,7 +640,7 @@ CRANE ?= $(LOCALBIN)/crane
 
 ## Tool Versions
 OPERATOR_SDK_VERSION ?= v1.42.3
-HELM_VERSION ?= v4.3.2
+HELM_VERSION ?= v4.3.3
 CONTROLLER_TOOLS_VERSION ?= v0.21.0
 CONTROLLER_RUNTIME_BRANCH ?= release-0.25
 OPM_VERSION ?= v1.73.0

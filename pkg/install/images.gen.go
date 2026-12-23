@@ -20,17 +20,17 @@ import "github.com/istio-ecosystem/sail-operator/pkg/config"
 
 func init() {
 	config.Config.ImageDigests = map[string]config.IstioImageConfig{
-		"v1.31.5": {
-			IstiodImage:  "registry-dev.alauda.io/service-mesh/pilot:1.31.5-asm-rc.2",
-			ProxyImage:   "registry-dev.alauda.io/service-mesh/proxyv2:1.31.5-asm-rc.2",
-			CNIImage:     "registry-dev.alauda.io/service-mesh/install-cni:1.31.5-asm-rc.2",
-			ZTunnelImage: "registry-dev.alauda.io/service-mesh/ztunnel:1.31.5-asm-rc.2",
+		"v1.31.6": {
+			IstiodImage:  "registry-dev.alauda.io/service-mesh/pilot:1.31.6-asm-rc.1",
+			ProxyImage:   "registry-dev.alauda.io/service-mesh/proxyv2:1.31.6-asm-rc.1",
+			CNIImage:     "registry-dev.alauda.io/service-mesh/install-cni:1.31.6-asm-rc.1",
+			ZTunnelImage: "registry-dev.alauda.io/service-mesh/ztunnel:1.31.6-asm-rc.1",
 		},
 		"v1.30.4": {
-			IstiodImage:  "registry-dev.alauda.io/service-mesh/pilot:1.30.4-asm-rc.8",
-			ProxyImage:   "registry-dev.alauda.io/service-mesh/proxyv2:1.30.4-asm-rc.8",
-			CNIImage:     "registry-dev.alauda.io/service-mesh/install-cni:1.30.4-asm-rc.8",
-			ZTunnelImage: "registry-dev.alauda.io/service-mesh/ztunnel:1.30.4-asm-rc.8",
+			IstiodImage:  "registry-dev.alauda.io/service-mesh/pilot:1.30.4-asm-rc.12",
+			ProxyImage:   "registry-dev.alauda.io/service-mesh/proxyv2:1.30.4-asm-rc.12",
+			CNIImage:     "registry-dev.alauda.io/service-mesh/install-cni:1.30.4-asm-rc.12",
+			ZTunnelImage: "registry-dev.alauda.io/service-mesh/ztunnel:1.30.4-asm-rc.12",
 		},
 	}
 }

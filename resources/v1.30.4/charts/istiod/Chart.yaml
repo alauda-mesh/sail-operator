@@ -1,9 +1,9 @@
 annotations:
-  org.opencontainers.image.ref.name: refs/tags/1.30.4-asm-rc.8
-  org.opencontainers.image.revision: ab2159522d82e196234200318a06fdcaaf998e8a
+  org.opencontainers.image.ref.name: refs/tags/1.30.4-asm-rc.12
+  org.opencontainers.image.revision: 38be997f8b89cda409624ec4624f7de97aedcae8
   org.opencontainers.image.source: service-mesh/istio
 apiVersion: v2
-appVersion: 1.30.4-asm-rc.8
+appVersion: 1.30.4-asm-rc.12
 description: |-
   Helm chart for istio control plane
 
@@ -18,4 +18,4 @@ keywords:
 name: istiod
 sources:
   - https://github.com/istio/istio
-version: 1.30.4-asm-rc.8
+version: 1.30.4-asm-rc.12

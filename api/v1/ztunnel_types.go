@@ -28,10 +28,10 @@ const (
 type ZTunnelSpec struct {
 	// +sail:version
 	// Defines the version of Istio to install.
-	// Must be one of: v1.31-latest, v1.31.5, v1.30-latest, v1.30.4.
-	// +operator-sdk:csv:customresourcedefinitions:type=spec,order=1,displayName="Istio Version",xDescriptors={"urn:alm:descriptor:com.tectonic.ui:fieldGroup:General", "urn:alm:descriptor:com.tectonic.ui:select:v1.31-latest", "urn:alm:descriptor:com.tectonic.ui:select:v1.31.5", "urn:alm:descriptor:com.tectonic.ui:select:v1.30-latest", "urn:alm:descriptor:com.tectonic.ui:select:v1.30.4"}
-	// +kubebuilder:validation:Enum=v1.31-latest;v1.31.5;v1.30-latest;v1.30.4;v1.28-latest;v1.28.6;v1.28.3;v1.28.1;v1.26-latest;v1.26.3;v1.24-latest;v1.24.6
-	// +kubebuilder:default=v1.31.5
+	// Must be one of: v1.31-latest, v1.31.6, v1.30-latest, v1.30.4.
+	// +operator-sdk:csv:customresourcedefinitions:type=spec,order=1,displayName="Istio Version",xDescriptors={"urn:alm:descriptor:com.tectonic.ui:fieldGroup:General", "urn:alm:descriptor:com.tectonic.ui:select:v1.31-latest", "urn:alm:descriptor:com.tectonic.ui:select:v1.31.6", "urn:alm:descriptor:com.tectonic.ui:select:v1.30-latest", "urn:alm:descriptor:com.tectonic.ui:select:v1.30.4"}
+	// +kubebuilder:validation:Enum=v1.31-latest;v1.31.6;v1.30-latest;v1.30.4;v1.28-latest;v1.28.6;v1.28.3;v1.28.1;v1.26-latest;v1.26.3;v1.24-latest;v1.24.6
+	// +kubebuilder:default=v1.31.6
 	Version string `json:"version"`
 
 	// Namespace to which the Istio ztunnel component should be installed.
@@ -128,7 +128,7 @@ type ZTunnel struct {
 	// +optional
 	metav1.ObjectMeta `json:"metadata"`
 
-	// +kubebuilder:default={version: "v1.31.5", namespace: "ztunnel"}
+	// +kubebuilder:default={version: "v1.31.6", namespace: "ztunnel"}
 	// +optional
 	Spec ZTunnelSpec `json:"spec"`
 

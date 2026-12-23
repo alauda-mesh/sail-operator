@@ -1,4 +1,4 @@
-# Modified by Alauda, 2026-12-05: vendor defaults for the Istio versions this distribution ships.
+# Modified by Alauda, 2026-12-23: vendor defaults for the Istio versions this distribution ships.
 # This file can be overwritten in vendor distributions of sail-operator to set
 # vendor-specific defaults. You can configure version-specific defaults for
 # every field in `spec.values` for both Istio and IstioCNI resource, 
@@ -17,7 +17,7 @@
 # Note: After modifying this file, run `make test` to ensure that the
 # generated defaults values from this files are valid.
 
-v1.31.5:
+v1.31.6:
   istio:
     pilot:
       cni:
@@ -35,6 +35,12 @@ v1.31.5:
       resources:
         limits:
           cpu: "1000m"
+          memory: 1024Mi
+  ztunnel:
+    ztunnel:
+      resources:
+        limits:
+          cpu: "2000m"
           memory: 1024Mi
 v1.30.4:
   istio:

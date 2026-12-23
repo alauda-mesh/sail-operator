@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-12-23: expect TLS12_ENABLED for every Istio version, including 1.30.4 and 1.31.6.
+
 package istiovalues
 
 import (
@@ -215,13 +217,57 @@ func TestApplyZTunnelFipsValues(t *testing.T) {
 			},
 		},
 		{
-			name:        "version > 1.30 removes TLS12_ENABLED",
+			name:        "version 1.30.4 sets TLS12_ENABLED",
 			fipsEnabled: true,
-			version:     "1.31.0",
+			version:     "v1.30.4",
+			inputValues: &v1.ZTunnelValues{},
+			expectValues: &v1.ZTunnelValues{
+				ZTunnel: &v1.ZTunnelConfig{
+					Env: map[string]string{"TLS12_ENABLED": "true"},
+				},
+			},
+		},
+		{
+			name:        "version 1.31.6 sets TLS12_ENABLED",
+			fipsEnabled: true,
+			version:     "v1.31.6",
+			inputValues: &v1.ZTunnelValues{},
+			expectValues: &v1.ZTunnelValues{
+				ZTunnel: &v1.ZTunnelConfig{
+					Env: map[string]string{"TLS12_ENABLED": "true"},
+				},
+			},
+		},
+		{
+			name:        "version 1.31-alpha sets TLS12_ENABLED",
+			fipsEnabled: true,
+			version:     "1.31.0-alpha.0",
+			inputValues: &v1.ZTunnelValues{},
+			expectValues: &v1.ZTunnelValues{
+				ZTunnel: &v1.ZTunnelConfig{
+					Env: map[string]string{"TLS12_ENABLED": "true"},
+				},
+			},
+		},
+		{
+			name:        "unparsable version sets TLS12_ENABLED",
+			fipsEnabled: true,
+			version:     "v1.31-latest",
+			inputValues: &v1.ZTunnelValues{},
+			expectValues: &v1.ZTunnelValues{
+				ZTunnel: &v1.ZTunnelConfig{
+					Env: map[string]string{"TLS12_ENABLED": "true"},
+				},
+			},
+		},
+		{
+			name:        "version 1.31.6 keeps user TLS12_ENABLED and other env",
+			fipsEnabled: true,
+			version:     "v1.31.6",
 			inputValues: &v1.ZTunnelValues{
 				ZTunnel: &v1.ZTunnelConfig{
 					Env: map[string]string{
-						"TLS12_ENABLED": "true",
+						"TLS12_ENABLED": "false",
 						"OTHER_VAR":     "keep",
 					},
 				},
@@ -229,22 +275,16 @@ func TestApplyZTunnelFipsValues(t *testing.T) {
 			expectValues: &v1.ZTunnelValues{
 				ZTunnel: &v1.ZTunnelConfig{
 					Env: map[string]string{
-						"OTHER_VAR": "keep",
+						"TLS12_ENABLED": "false",
+						"OTHER_VAR":     "keep",
 					},
 				},
 			},
 		},
 		{
-			name:         "version > 1.30 does not set TLS12_ENABLED even with FIPS",
-			fipsEnabled:  true,
-			version:      "1.31.0",
-			inputValues:  &v1.ZTunnelValues{},
-			expectValues: &v1.ZTunnelValues{},
-		},
-		{
-			name:         "version 1.31-alpha does not set TLS12_ENABLED",
-			fipsEnabled:  true,
-			version:      "1.31.0-alpha.0",
+			name:         "version 1.31.6 without FIPS",
+			fipsEnabled:  false,
+			version:      "v1.31.6",
 			inputValues:  &v1.ZTunnelValues{},
 			expectValues: &v1.ZTunnelValues{},
 		},

@@ -16,7 +16,7 @@ metadata:
               "inactiveRevisionDeletionGracePeriodSeconds": 30,
               "type": "InPlace"
             },
-            "version": "v1.31.5"
+            "version": "v1.31.6"
           }
         },
         {
@@ -27,7 +27,7 @@ metadata:
           },
           "spec": {
             "namespace": "istio-cni",
-            "version": "v1.31.5"
+            "version": "v1.31.6"
           }
         },
         {
@@ -38,14 +38,14 @@ metadata:
           },
           "spec": {
             "namespace": "ztunnel",
-            "version": "v1.31.5"
+            "version": "v1.31.6"
           }
         }
       ]
     capabilities: Seamless Upgrades
     categories: Integration & Delivery, Networking, Security
     containerImage: registry-dev.alauda.io/service-mesh/servicemesh-operator2:2.3.0
-    createdAt: "2026-12-05T15:28:36Z"
+    createdAt: "2026-12-23T03:22:13Z"
     description: |-
       Alauda Service Mesh v2 enables you to install, configure, and manage an instance of Alauda Service Mesh. Alauda Service Mesh is based on the open source Istio project.
 
@@ -177,13 +177,13 @@ spec:
         specDescriptors:
           - description: |-
               Defines the version of Istio to install.
-              Must be one of: v1.31-latest, v1.31.5, v1.30-latest, v1.30.4.
+              Must be one of: v1.31-latest, v1.31.6, v1.30-latest, v1.30.4.
             displayName: Istio Version
             path: version
             x-descriptors:
               - urn:alm:descriptor:com.tectonic.ui:fieldGroup:General
               - urn:alm:descriptor:com.tectonic.ui:select:v1.31-latest
-              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.5
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.6
               - urn:alm:descriptor:com.tectonic.ui:select:v1.30-latest
               - urn:alm:descriptor:com.tectonic.ui:select:v1.30.4
           - description: Namespace to which the Istio CNI component should be installed. Note that this field is immutable.
@@ -223,12 +223,12 @@ spec:
         specDescriptors:
           - description: |-
               Defines the version of Istio to install.
-              Must be one of: v1.31.5, v1.30.4.
+              Must be one of: v1.31.6, v1.30.4.
             displayName: Istio Version
             path: version
             x-descriptors:
               - urn:alm:descriptor:com.tectonic.ui:fieldGroup:General
-              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.5
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.6
               - urn:alm:descriptor:com.tectonic.ui:select:v1.30.4
           - description: Namespace to which the Istio components should be installed.
             displayName: Namespace
@@ -264,13 +264,13 @@ spec:
               - urn:alm:descriptor:com.tectonic.ui:select:RevisionBased
           - description: |-
               Defines the version of Istio to install.
-              Must be one of: v1.31-latest, v1.31.5, v1.30-latest, v1.30.4.
+              Must be one of: v1.31-latest, v1.31.6, v1.30-latest, v1.30.4.
             displayName: Istio Version
             path: version
             x-descriptors:
               - urn:alm:descriptor:com.tectonic.ui:fieldGroup:General
               - urn:alm:descriptor:com.tectonic.ui:select:v1.31-latest
-              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.5
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.6
               - urn:alm:descriptor:com.tectonic.ui:select:v1.30-latest
               - urn:alm:descriptor:com.tectonic.ui:select:v1.30.4
           - description: |-
@@ -328,13 +328,13 @@ spec:
         specDescriptors:
           - description: |-
               Defines the version of Istio to install.
-              Must be one of: v1.31-latest, v1.31.5, v1.30-latest, v1.30.4.
+              Must be one of: v1.31-latest, v1.31.6, v1.30-latest, v1.30.4.
             displayName: Istio Version
             path: version
             x-descriptors:
               - urn:alm:descriptor:com.tectonic.ui:fieldGroup:General
               - urn:alm:descriptor:com.tectonic.ui:select:v1.31-latest
-              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.5
+              - urn:alm:descriptor:com.tectonic.ui:select:v1.31.6
               - urn:alm:descriptor:com.tectonic.ui:select:v1.30-latest
               - urn:alm:descriptor:com.tectonic.ui:select:v1.30.4
           - description: Namespace to which the Istio ztunnel component should be installed.
@@ -746,14 +746,14 @@ spec:
             template:
               metadata:
                 annotations:
-                  images.v1_30_4.cni: registry-dev.alauda.io/service-mesh/install-cni:1.30.4-asm-rc.8
-                  images.v1_30_4.istiod: registry-dev.alauda.io/service-mesh/pilot:1.30.4-asm-rc.8
-                  images.v1_30_4.proxy: registry-dev.alauda.io/service-mesh/proxyv2:1.30.4-asm-rc.8
-                  images.v1_30_4.ztunnel: registry-dev.alauda.io/service-mesh/ztunnel:1.30.4-asm-rc.8
-                  images.v1_31_5.cni: registry-dev.alauda.io/service-mesh/install-cni:1.31.5-asm-rc.2
-                  images.v1_31_5.istiod: registry-dev.alauda.io/service-mesh/pilot:1.31.5-asm-rc.2
-                  images.v1_31_5.proxy: registry-dev.alauda.io/service-mesh/proxyv2:1.31.5-asm-rc.2
-                  images.v1_31_5.ztunnel: registry-dev.alauda.io/service-mesh/ztunnel:1.31.5-asm-rc.2
+                  images.v1_30_4.cni: registry-dev.alauda.io/service-mesh/install-cni:1.30.4-asm-rc.12
+                  images.v1_30_4.istiod: registry-dev.alauda.io/service-mesh/pilot:1.30.4-asm-rc.12
+                  images.v1_30_4.proxy: registry-dev.alauda.io/service-mesh/proxyv2:1.30.4-asm-rc.12
+                  images.v1_30_4.ztunnel: registry-dev.alauda.io/service-mesh/ztunnel:1.30.4-asm-rc.12
+                  images.v1_31_6.cni: registry-dev.alauda.io/service-mesh/install-cni:1.31.6-asm-rc.1
+                  images.v1_31_6.istiod: registry-dev.alauda.io/service-mesh/pilot:1.31.6-asm-rc.1
+                  images.v1_31_6.proxy: registry-dev.alauda.io/service-mesh/proxyv2:1.31.6-asm-rc.1
+                  images.v1_31_6.ztunnel: registry-dev.alauda.io/service-mesh/ztunnel:1.31.6-asm-rc.1
                   kubectl.kubernetes.io/default-container: sail-operator
                 labels:
                   app.kubernetes.io/created-by: servicemesh-operator2

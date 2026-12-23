@@ -12,13 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Modified by Alauda, 2026-12-11: always set TLS12_ENABLED on ztunnel in FIPS mode, because istiod keeps the fips-140-2 policy (TLS 1.2 only) for every Istio version.
+
 package istiovalues
 
 import (
 	"os"
 	"strings"
 
-	"github.com/Masterminds/semver/v3"
 	v1 "github.com/istio-ecosystem/sail-operator/api/v1"
 
 	"istio.io/istio/pkg/log"
@@ -28,8 +29,6 @@ var (
 	FipsEnabled        bool
 	FipsEnableFilePath = "/proc/sys/crypto/fips_enabled"
 )
-
-var istio1_30 = semver.MustParse("1.30.0")
 
 // detectFipsMode checks if FIPS mode is enabled in the system.
 func init() {
@@ -69,21 +68,10 @@ func ApplyFipsValues(values *v1.Values) {
 }
 
 // ApplyZTunnelFipsValues sets ztunnel.env.TLS12_ENABLED if FIPS mode is enabled in the system.
-// For versions > 1.30, TLS12_ENABLED is removed because ztunnel
-// defaults to using only FIPS 140-3 approved ciphers.
-func ApplyZTunnelFipsValues(values *v1.ZTunnelValues, version string) {
+// 不区分版本：istiod 的 fips-140-2 只允许 TLS 1.2，ztunnel 不开 TLS12_ENABLED 时只用 TLS 1.3。
+// 开启后 istiod 允许时（如 fips-140-3）仍走 TLS 1.3。保留 version 参数以兼容上游签名。
+func ApplyZTunnelFipsValues(values *v1.ZTunnelValues, _ string) {
 	if !FipsEnabled || values == nil {
-		return
-	}
-
-	v, err := semver.NewVersion(version)
-	if err != nil {
-		log.Warnf("failed to parse ztunnel version %q: %v", version, err)
-	}
-	if v != nil && v.GreaterThan(istio1_30) {
-		if values.ZTunnel != nil && values.ZTunnel.Env != nil {
-			delete(values.ZTunnel.Env, "TLS12_ENABLED")
-		}
 		return
 	}
 
@@ -93,7 +81,6 @@ func ApplyZTunnelFipsValues(values *v1.ZTunnelValues, version string) {
 	if values.ZTunnel.Env == nil {
 		values.ZTunnel.Env = make(map[string]string)
 	}
-	// TODO: Remove this after 1.29 is no longer supported.
 	if _, found := values.ZTunnel.Env["TLS12_ENABLED"]; !found {
 		values.ZTunnel.Env["TLS12_ENABLED"] = "true"
 	}

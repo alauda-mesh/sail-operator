@@ -14,7 +14,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Modified by Alauda, 2026-12-05: skip the FIPS test of Istio < 1.30 when this build ships no such version.
+// Modified by Alauda, 2026-12-11: skip the FIPS test of Istio < 1.30 when this build ships no such version; expect TLS12_ENABLED for the default version in FIPS mode.
 
 package integration
 
@@ -239,7 +239,8 @@ var _ = Describe("ZTunnel FIPS", Label("ztunnel", "fips"), Ordered, func() {
 			"Expected TLS12_ENABLED to be set to true on ztunnel DaemonSet when FIPS is enabled")
 	})
 
-	It("removes TLS12_ENABLED from the ztunnel DaemonSet when version > 1.30", func() {
+	// alauda：所有版本都设置 TLS12_ENABLED（istiod 仍为 fips-140-2，只允许 TLS 1.2）
+	It("sets TLS12_ENABLED on the ztunnel DaemonSet for the default version", func() {
 		originalFipsEnabled := istiovalues.FipsEnabled
 		DeferCleanup(func() {
 			istiovalues.FipsEnabled = originalFipsEnabled
@@ -253,13 +254,6 @@ var _ = Describe("ZTunnel FIPS", Label("ztunnel", "fips"), Ordered, func() {
 			Spec: v1.ZTunnelSpec{
 				Version:   istioversion.Default,
 				Namespace: fipsZTunnelNamespace,
-				Values: &v1.ZTunnelValues{
-					ZTunnel: &v1.ZTunnelConfig{
-						Env: map[string]string{
-							"TLS12_ENABLED": "true",
-						},
-					},
-				},
 			},
 		}
 		Expect(k8sClient.Create(ctx, ztunnel)).To(Succeed())
@@ -272,8 +266,8 @@ var _ = Describe("ZTunnel FIPS", Label("ztunnel", "fips"), Ordered, func() {
 		Eventually(k8sClient.Get).WithArguments(ctx, daemonsetKey, ds).Should(Succeed())
 
 		Expect(ds).To(HaveContainersThat(ContainElement(WithTransform(getEnvVars,
-			Not(ContainElement(corev1.EnvVar{Name: "TLS12_ENABLED", Value: "true"}))))),
-			"Expected TLS12_ENABLED to be removed from ztunnel DaemonSet when version > 1.30")
+			ContainElement(corev1.EnvVar{Name: "TLS12_ENABLED", Value: "true"})))),
+			"Expected TLS12_ENABLED to be set to true on ztunnel DaemonSet for the default version")
 	})
 })
 
